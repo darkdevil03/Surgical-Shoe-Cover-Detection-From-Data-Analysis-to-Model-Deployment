@@ -1,0 +1,9 @@
+jupyter
+matplotlib
+numpy
+opencv-python
+PyYAML
+torch
+torchaudio
+torchvision
+ultralytics
