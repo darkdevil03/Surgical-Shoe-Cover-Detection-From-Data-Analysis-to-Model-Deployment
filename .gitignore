@@ -18,9 +18,10 @@ Dataset/ShoeCover.yolov8-obb_shoe_only/test/
 *.cache
 
 # Large or generated assets
-Zip/
-Saved_shoe_cover_optimized_tune_and_train_model/
-External Test Case/
+data/archives/
+data/external_test_cases/
+models/checkpoints/historical/
+models/pretrained/
 *.pt
 output/
 runs/
