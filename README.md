@@ -5,7 +5,7 @@ A practical, theory-backed computer-vision curriculum that takes one project fro
 ## Repository contents
 
 - `Surgical_Shoe_Cover_Detection.ipynb` — the sequential, five-stage learning and implementation path.
-- `Dataset/ShoeCover.yolov8-obb_shoe_only/data.yaml` — tracked dataset split and class configuration; dataset images and labels may be excluded from Git.
+- `datasets/shoe_cover_obb/data.yaml` — tracked dataset split and class configuration; dataset images and labels may be excluded from Git.
 - `docs/` — project documentation and the archived legacy pipeline snapshot.
 - `data/archives/` — source dataset archives (local-only).
 - `data/external_test_cases/` — local image/video examples (local-only).
@@ -15,11 +15,13 @@ A practical, theory-backed computer-vision curriculum that takes one project fro
 
 ## Project layout
 
-This is currently a notebook-first project: the root notebook contains the data audit, annotation checks, training, evaluation, inference, and export workflow. The existing `Dataset/` directory remains separate and keeps the dataset YAML at the path expected by the notebook. Reusable Python modules can be extracted into `src/shoe_cover_detection/` as the workflow is modularized; no placeholder package is added while the implementation still lives in the notebook.
+This is currently a notebook-first project: the root notebook contains the data audit, annotation checks, training, evaluation, inference, and export workflow. Directory names use lowercase `snake_case`; dataset splits use the conventional `train/`, `val/`, and `test/` names. Reusable Python modules can be extracted into `src/shoe_cover_detection/` as the workflow is modularized; no placeholder package is added while the implementation still lives in the notebook.
 
 ```text
 .
-├── Dataset/                         # target dataset config and data
+├── datasets/
+│   ├── shoe_classification/         # auxiliary footwear images
+│   └── shoe_cover_obb/              # target OBB dataset and data.yaml
 ├── data/
 │   ├── archives/                    # original dataset archives (ignored)
 │   └── external_test_cases/         # local inference examples (ignored)
@@ -57,23 +59,23 @@ Each stage explains the goal and essential theory, runs focused project code, an
 Dataset images and labels may be excluded from Git because of their size and licensing restrictions. Obtain authorized, correctly labeled ShoeCover data and place it in this structure (the tracked `data.yaml` configures the image split paths):
 
 ```text
-Dataset/
-├── ShoeCover.yolov8-obb_shoe_only/
+datasets/
+├── shoe_cover_obb/
 │   ├── data.yaml
 │   ├── train/images/
 │   ├── train/labels/
-│   ├── valid/images/
-│   ├── valid/labels/
+│   ├── val/images/
+│   ├── val/labels/
 │   ├── test/images/
 │   └── test/labels/
-└── shoe-dataset/
-    ├── training/
-    └── validation/
+└── shoe_classification/
+    ├── train/
+    └── val/
 ```
 
-The shoe-cover data YAML uses split paths relative to its dataset directory. The notebook reports missing paths, unreadable images, unpaired labels, malformed OBB rows, and likely leakage, then stops training when its checks fail. It does not silently rewrite the configuration. The optional `Dataset/shoe-dataset/` contains ordinary footwear without shoe-cover labels; it is not target ground truth, a validation set, or a test set, and the notebook does not automatically merge it into the target dataset. Only use negative examples after explicit human review and a documented split protocol.
+The shoe-cover data YAML uses split paths relative to its dataset directory. The notebook reports missing paths, unreadable images, unpaired labels, malformed OBB rows, and likely leakage, then stops training when its checks fail. It does not silently rewrite the configuration. The optional `datasets/shoe_classification/` contains ordinary footwear without shoe-cover labels; it is not target ground truth, a validation set, or a test set, and the notebook does not automatically merge it into the target dataset. Only use negative examples after explicit human review and a documented split protocol.
 
-If the dataset is missing, restore the authorized image/label files under `Dataset/ShoeCover.yolov8-obb_shoe_only/` before training. Do not edit the YAML paths to point at a workstation-specific location. Keep private datasets, external test media, and trained weights outside version control unless you have permission and a clear reason to publish them.
+If the dataset is missing, restore the authorized image/label files under `datasets/shoe_cover_obb/` before training. Do not edit the YAML paths to point at a workstation-specific location. Keep private datasets, external test media, and trained weights outside version control unless you have permission and a clear reason to publish them.
 
 ## Running the curriculum
 

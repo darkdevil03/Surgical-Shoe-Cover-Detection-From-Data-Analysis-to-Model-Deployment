@@ -11,10 +11,10 @@ __pycache__/
 **/.ipynb_checkpoints/
 
 # Dataset contents (keep the dataset YAML tracked)
-Dataset/shoe-dataset/
-Dataset/ShoeCover.yolov8-obb_shoe_only/train/
-Dataset/ShoeCover.yolov8-obb_shoe_only/valid/
-Dataset/ShoeCover.yolov8-obb_shoe_only/test/
+datasets/shoe_classification/
+datasets/shoe_cover_obb/train/
+datasets/shoe_cover_obb/val/
+datasets/shoe_cover_obb/test/
 *.cache
 
 # Large or generated assets
