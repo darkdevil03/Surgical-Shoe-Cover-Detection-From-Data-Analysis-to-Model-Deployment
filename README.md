@@ -6,9 +6,31 @@ A practical, theory-backed computer-vision curriculum that takes one project fro
 
 - `Surgical_Shoe_Cover_Detection.ipynb` — the sequential, five-stage learning and implementation path.
 - `Dataset/ShoeCover.yolov8-obb_shoe_only/data.yaml` — tracked dataset split and class configuration; dataset images and labels may be excluded from Git.
-- `Doc/` — project documentation.
-- `Shoe_cover_detection_version.txt` — pipeline version notes.
+- `docs/` — project documentation and the archived legacy pipeline snapshot.
+- `data/archives/` — source dataset archives (local-only).
+- `data/external_test_cases/` — local image/video examples (local-only).
+- `models/pretrained/` — local pretrained Ultralytics weights.
+- `models/checkpoints/historical/` — historical training outputs; not a verified current baseline.
 - `requirements.txt` — Python package dependencies.
+
+## Project layout
+
+This is currently a notebook-first project: the root notebook contains the data audit, annotation checks, training, evaluation, inference, and export workflow. The existing `Dataset/` directory remains separate and keeps the dataset YAML at the path expected by the notebook. Reusable Python modules can be extracted into `src/shoe_cover_detection/` as the workflow is modularized; no placeholder package is added while the implementation still lives in the notebook.
+
+```text
+.
+├── Dataset/                         # target dataset config and data
+├── data/
+│   ├── archives/                    # original dataset archives (ignored)
+│   └── external_test_cases/         # local inference examples (ignored)
+├── docs/                            # project documents and legacy snapshot
+├── models/
+│   ├── checkpoints/historical/      # prior training runs (ignored)
+│   └── pretrained/                  # downloaded model weights (ignored)
+├── README.md
+├── requirements.txt
+└── Surgical_Shoe_Cover_Detection.ipynb
+```
 
 ## Setup
 
@@ -59,10 +81,10 @@ If the dataset is missing, restore the authorized image/label files under `Datas
 2. Run cells from top to bottom. Review the Stage 1 audit and Stage 2 label/split checks before proceeding.
 3. If preflight reports missing or invalid target labels, resolve the data issue first. Training and evaluation cells will skip rather than start an invalid experiment.
 4. With authorized, fully labeled train/validation data, run the baseline and compare candidates using validation data. The test split is reserved for the final report and is not used for tuning or threshold selection.
-5. Review the final local inference/export stage. It uses `External Test Case/` examples when present; outputs and reports are written under `runs/shoe_cover_curriculum/` and are ignored by Git.
+5. Review the final local inference/export stage. It uses `data/external_test_cases/` examples when present; outputs and reports are written under `runs/shoe_cover_curriculum/` and are ignored by Git.
 
-Historical checkpoints under `Saved_shoe_cover_optimized_tune_and_train_model/` are not a verified baseline for the current YAML because their saved configurations refer to older absolute paths. The notebook labels any historical-checkpoint fallback as provenance-unverified and uses it only for qualitative local inference, not current validation/test claims.
+Historical checkpoints under `models/checkpoints/historical/` are not a verified baseline for the current YAML because their saved configurations refer to older absolute paths. The notebook labels any historical-checkpoint fallback as provenance-unverified and uses it only for qualitative local inference, not current validation/test claims.
 
 ## Outputs and model weights
 
-The notebook creates annotated media, training/evaluation results, and optional export artifacts locally. Generated outputs, model weights, tuning runs, archives, and external test cases are ignored by `.gitignore`. Ultralytics may download its base model weights on first use; trained checkpoints are not included in this repository. Export compatibility and runtime depend on the installed software and hardware. This project demonstrates local reproducible inference only—not cloud hosting, production API infrastructure, compliance certification, or clinical readiness.
+The notebook creates annotated media, training/evaluation results, and optional export artifacts locally. Generated outputs, model weights, tuning runs, archives, and external test cases are ignored by `.gitignore`. Before training, place `yolov8n-obb.pt` in `models/pretrained/`; the optional person-association review also uses `yolov8n.pt` from that folder. Trained checkpoints are not included in this repository. Export compatibility and runtime depend on the installed software and hardware. This project demonstrates local reproducible inference only—not cloud hosting, production API infrastructure, compliance certification, or clinical readiness.
